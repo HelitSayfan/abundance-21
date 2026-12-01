@@ -13,7 +13,6 @@
 
 const SHEET_NAME = 'משוב';
 const NOTIFY_EMAIL = 'helitsayfan@gmail.com'; // כתובת המייל לקבלת סיכום מעוצב של כל משוב (השאירי ריק "" כדי לכבות)
-const NTFY_TOPIC = 'helit-shefa-11226';       // ערוץ ntfy להתראת פוש לטלפון (השאירי ריק "" כדי לכבות)
 
 const HEADERS = [
   'תאריך ושעה',
@@ -156,26 +155,6 @@ function sendFeedbackEmail(data, formattedDate) {
   });
 }
 
-function sendNtfyNotification(data) {
-  if (!NTFY_TOPIC) return;
-  const who = data.q14_name ? data.q14_name : 'בעילום שם';
-  const snippet = (data.q12_quote || data.q10_shift || '').slice(0, 120);
-  const msg =
-    who +
-    ' · חוויה ' + (data.q3_overall || '-') + '/5 · המלצה ' + (data.q11_nps || '-') + '/10' +
-    (snippet ? '\n״' + snippet + (snippet.length >= 120 ? '...' : '') + '״' : '');
-
-  UrlFetchApp.fetch('https://ntfy.sh', {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({
-      topic: NTFY_TOPIC,
-      title: 'משוב חדש: להעיר את השפע',
-      message: msg
-    })
-  });
-}
-
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
@@ -229,12 +208,6 @@ function doPost(e) {
       .setBackground(newRowIdx % 2 === 0 ? '#ffffff' : '#f7faf8');
     sheet.getRange(newRowIdx, 4).setHorizontalAlignment('center');
     sheet.getRange(newRowIdx, 12).setHorizontalAlignment('center');
-
-    try {
-      sendNtfyNotification(data);
-    } catch (ntfyErr) {
-      console.error('ntfy notification failed:', ntfyErr);
-    }
 
     try {
       sendFeedbackEmail(data, formattedDate);

@@ -1386,7 +1386,7 @@
 
         <div class="form-group">
           <label for="regPhone">טלפון נייד <span class="req">*</span></label>
-          <input type="tel" id="regPhone" name="phone" placeholder="050-1234567" required autocomplete="tel" dir="ltr">
+          <input type="tel" id="regPhone" name="phone" placeholder="לדוגמה: 050-1234567 (ללא קידומת מדינה)" required autocomplete="tel" dir="auto">
           <span class="field-error" id="errPhone" aria-live="polite"></span>
         </div>
 
@@ -1402,7 +1402,7 @@
         </div>
 
         <div class="form-global-error" id="formGlobalError" role="alert" style="display:none; margin-bottom:14px; padding:10px 14px; border-radius:10px; background:rgba(214,80,60,.08); border:1px solid rgba(214,80,60,.25); color:#a8281a; font-size:14px; line-height:1.4; text-align:center;">
-          משהו השתבש, נסי שוב
+          משהו השתבש, נסו שוב
         </div>
 
         <button type="submit" class="btn btn--submit" id="btnSubmitReg">
@@ -1692,8 +1692,8 @@
     }
 
     function validateIsraeliPhone(v) {
-      const clean = v.replace(/[-\s]/g, '');
-      return /^(?:05\d{8}|(?:\+?972)5\d{8})$/.test(clean);
+      const clean = v.replace(/[-\s()]/g, '');
+      return /^(?:05\d{8}|(?:\+?972)0?5\d{8}|\+\d{8,15})$/.test(clean);
     }
 
     if (regForm) {
