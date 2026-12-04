@@ -1,13 +1,13 @@
 /**
- * Google Apps Script — שאלון סיום למסע "להעיר את השפע"
+ * Google Apps Script - שאלון סיום למסע "להעיר את השפע"
  *
  * כולל:
- * 1. שמירה מסודרת בטאב "משוב" בימין-לשמאל (RTL) עם גלישת טקסט ועמודות רחבות וקריאות.
+ * 1. שמירה מסודרת בטאב "משוב" בימין-לשמאל (RTL) עם גלישת טקסט ועמודות רחבות וקריאות (16 שאלות).
  * 2. שליחת מייל מעוצב ונוח לקריאה בכל פעם שמשתתף/ת שולחים משוב.
  *
  * לעדכון סקריפט קיים (בלי לשנות את הכתובת):
  * 1. הדביקי את הקוד הזה במקום הקוד הקיים ושמרי (Cmd+S).
- * 2. כדי לסדר מיד את הטאב הקיים: בחרי למעלה בפונקציה formatExistingSheet ולחצי Run (אשרי הרשאות מייל אם יתבקש).
+ * 2. כדי לעדכן מיד את שורת הכותרות והעיצוב בטאב הקיים: בחרי למעלה formatExistingSheet ולחצי Run.
  * 3. לחצי Deploy -> Manage deployments -> אייקון העיפרון -> Version: New version -> Deploy.
  */
 
@@ -20,39 +20,46 @@ const HEADERS = [
   '2. התמדה ב-21 הימים',
   '3. חוויה כללית (1-5)',
   '4. שבוע שהכי התחברו אליו',
-  '5. מה הכי עבד במדיטציות',
+  '5. מרכיבים בעלי ערך במדיטציות',
   '6. שבוע/פרק שפחות עבד או שנשאר במיוחד',
   '7. משימות העומק היומיות',
   '8. נושא שהיה חסר או תפס יותר מדי מקום',
-  '9. המעטפת (אורך, קבוצה, סקר ערב)',
-  '10. מה זז, נפתח או השתנה',
-  '11. המלצה לחבר/ה (1-10)',
-  '12. תיאור המסע בשני משפטים (ציטוט)',
-  '13. אישור ציטוט',
-  '14. שם'
+  '9. מבנה ואורך המדיטציות והמשימות',
+  '10. המסגרת הקבוצתית בוואטסאפ (7:00 + אימוג׳י)',
+  '11. מה זז, נפתח או השתנה',
+  '12. המלצה לחבר/ה (1-10)',
+  '13. תמורה ביחס למחיר',
+  '14. תיאור המסע בשני משפטים (ציטוט)',
+  '15. אישור ציטוט',
+  '16. שם'
 ];
 
 const COLUMN_WIDTHS = [
   135, // תאריך ושעה
   240, // 1. כוונה
-  200, // 2. התמדה
+  210, // 2. התמדה
   100, // 3. חוויה 1-5
   230, // 4. שבוע
-  240, // 5. מדיטציות
+  250, // 5. מדיטציות
   260, // 6. שבוע/פרק פתוח
-  240, // 7. משימות
+  250, // 7. משימות
   250, // 8. חסר/מיותר
-  250, // 9. מעטפת
-  260, // 10. מה השתנה
-  100, // 11. המלצה 1-10
-  280, // 12. ציטוט
-  190, // 13. אישור ציטוט
-  140  // 14. שם
+  240, // 9. מבנה ואורך
+  250, // 10. וואטסאפ
+  260, // 11. מה השתנה
+  100, // 12. המלצה 1-10
+  210, // 13. תמורה למחיר
+  280, // 14. ציטוט
+  190, // 15. אישור ציטוט
+  140  // 16. שם
 ];
 
 function applySheetFormatting(sheet) {
   sheet.setRightToLeft(true);
   sheet.setFrozenRows(1);
+
+  // עדכון שורת הכותרות להתאמה מדויקת ל-16 השאלות
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
 
   COLUMN_WIDTHS.forEach(function (w, idx) {
     sheet.setColumnWidth(idx + 1, w);
@@ -79,12 +86,12 @@ function applySheetFormatting(sheet) {
 
     // יישור מרכזי לעמודות הציון (1-5 ו-1-10)
     sheet.getRange(2, 4, lastRow - 1, 1).setHorizontalAlignment('center');
-    sheet.getRange(2, 12, lastRow - 1, 1).setHorizontalAlignment('center');
+    sheet.getRange(2, 13, lastRow - 1, 1).setHorizontalAlignment('center');
   }
 }
 
 /**
- * הריצי פונקציה זו פעם אחת מתוך Apps Script (Run) כדי לסדר מיד את הטאב הקיים
+ * הריצי פונקציה זו פעם אחת מתוך Apps Script (Run) כדי לסדר ולעדכן כותרות בטאב הקיים
  */
 function formatExistingSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -110,16 +117,18 @@ function sendFeedbackEmail(data, formattedDate) {
     ['2. התמדה ב-21 הימים', data.q2_consistency],
     ['3. חוויה כללית (1–5)', data.q3_overall ? data.q3_overall + ' / 5' : ''],
     ['4. שבוע שהכי התחברו אליו', data.q4_weeks],
-    ['5. מה הכי עבד במדיטציות', data.q5_meditations],
+    ['5. מרכיבים בעלי ערך במדיטציות', data.q5_meditations],
     ['6. שבוע/פרק שפחות עבד או שנשאר במיוחד', data.q6_weeks_chapters],
     ['7. משימות העומק היומיות', data.q7_tasks],
     ['8. נושא שהיה חסר או תפס יותר מדי מקום', data.q8_missing_topic],
-    ['9. המעטפת (אורך, קבוצה, סקר ערב)', data.q9_envelope],
-    ['10. מה זז, נפתח או השתנה', data.q10_shift],
-    ['11. המלצה לחבר/ה (1–10)', data.q11_nps ? data.q11_nps + ' / 10' : ''],
-    ['12. תיאור המסע בשני משפטים (ציטוט)', data.q12_quote],
-    ['13. אישור ציטוט', data.q13_quote_permission],
-    ['14. שם', data.q14_name]
+    ['9. מבנה ואורך המדיטציות והמשימות', data.q9_structure],
+    ['10. המסגרת הקבוצתית בוואטסאפ', data.q10_whatsapp],
+    ['11. מה זז, נפתח או השתנה', data.q11_shift],
+    ['12. המלצה לחבר/ה (1–10)', data.q12_nps ? data.q12_nps + ' / 10' : ''],
+    ['13. תמורה ביחס למחיר', data.q13_value],
+    ['14. תיאור המסע בשני משפטים (ציטוט)', data.q14_quote],
+    ['15. אישור ציטוט', data.q15_quote_permission],
+    ['16. שם', data.q16_name]
   ];
 
   const itemsHtml = rows
@@ -140,13 +149,13 @@ function sendFeedbackEmail(data, formattedDate) {
     '<div dir="rtl" style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;background:#fffdfb;border:1px solid #e7f0ec;border-radius:16px;overflow:hidden;">' +
       '<div style="background:#234444;color:#ffffff;padding:20px 24px;">' +
         '<div style="font-size:12px;opacity:.8;margin-bottom:4px;">להעיר את השפע · משוב חדש</div>' +
-        '<div style="font-size:20px;font-weight:700;">התקבל משוב חדש (' + escapeHtml(data.q3_overall || '-') + '/5 · המלצה ' + escapeHtml(data.q11_nps || '-') + '/10)</div>' +
-        '<div style="font-size:12px;opacity:.75;margin-top:6px;">' + escapeHtml(formattedDate) + (data.q14_name ? ' · ' + escapeHtml(data.q14_name) : ' · בעילום שם') + '</div>' +
+        '<div style="font-size:20px;font-weight:700;">התקבל משוב חדש (' + escapeHtml(data.q3_overall || '-') + '/5 · המלצה ' + escapeHtml(data.q12_nps || '-') + '/10)</div>' +
+        '<div style="font-size:12px;opacity:.75;margin-top:6px;">' + escapeHtml(formattedDate) + (data.q16_name ? ' · ' + escapeHtml(data.q16_name) : ' · בעילום שם') + '</div>' +
       '</div>' +
       '<div style="padding:12px 24px 20px;">' + itemsHtml + '</div>' +
     '</div>';
 
-  const subject = 'משוב חדש: להעיר את השפע (' + (data.q3_overall || '-') + '/5)' + (data.q14_name ? ' — ' + data.q14_name : '');
+  const subject = 'משוב חדש: להעיר את השפע (' + (data.q3_overall || '-') + '/5)' + (data.q16_name ? ' - ' + data.q16_name : '');
 
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
@@ -190,12 +199,14 @@ function doPost(e) {
       data.q6_weeks_chapters || '',
       data.q7_tasks || '',
       data.q8_missing_topic || '',
-      data.q9_envelope || '',
-      data.q10_shift || '',
-      data.q11_nps || '',
-      data.q12_quote || '',
-      data.q13_quote_permission || '',
-      data.q14_name || ''
+      data.q9_structure || '',
+      data.q10_whatsapp || '',
+      data.q11_shift || '',
+      data.q12_nps || '',
+      data.q13_value || '',
+      data.q14_quote || '',
+      data.q15_quote_permission || '',
+      data.q16_name || ''
     ]);
 
     const newRowIdx = sheet.getLastRow();
@@ -207,7 +218,7 @@ function doPost(e) {
       .setFontSize(10)
       .setBackground(newRowIdx % 2 === 0 ? '#ffffff' : '#f7faf8');
     sheet.getRange(newRowIdx, 4).setHorizontalAlignment('center');
-    sheet.getRange(newRowIdx, 12).setHorizontalAlignment('center');
+    sheet.getRange(newRowIdx, 13).setHorizontalAlignment('center');
 
     try {
       sendFeedbackEmail(data, formattedDate);

@@ -16,7 +16,7 @@
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:title" content="איך היה המסע שלכם ב״להעיר את השפע״?">
-  <meta property="og:description" content="שאלון משוב קצר (3–4 דקות) לסיום 21 הימים של המסע. אפשר למלא גם בעילום שם.">
+  <meta property="og:description" content="שאלון משוב קצר (כ-5 דקות) לסיום 21 הימים של המסע. אפשר למלא אותו לגמרי בעילום שם.">
   <meta property="og:image" content="https://21.saydigitaldesign.com/assets/og-cover.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
@@ -1062,16 +1062,16 @@
       <div class="intro-body">
         <span class="eyebrow">21 ימים · משוב סיום</span>
         <h1 id="pageTitle">איך היה לכם במסע <span class="title-emphasis">להעיר את השפע</span>?</h1>
-        <p>תודה שהלכתם איתי את 21 הימים האלה. חשוב לי מאוד לשמוע מכם בכנות מה עבד לכם טוב, איפה פחות התחברתם ומה הייתם משנים.</p>
-        <p>השאלון קצר (כ-3 דקות), ואפשר למלא אותו גם בעילום שם. כל תשובה תעזור לי לדייק את המסע הלאה.</p>
+        <p>תודה שהלכתם איתי את 21 הימים האלה. חשוב לי מאוד לשמוע מכם בכנות מה עבד לכם טוב, איפה פחות התחברתם ומה הייתם משנים. גם תשובות ביקורתיות חשובות לי באותה מידה - המטרה היא להבין מה באמת עבד עבורכם ומה אפשר לשפר.</p>
+        <p>השאלון לוקח כ-5 דקות, ואפשר למלא אותו לגמרי בעילום שם (המערכת לא שומרת מייל או פרטים מזהים). כל תשובה תעזור לי לדייק את המסע הלאה.</p>
         <div class="intro-meta">
           <span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            כ-3 דקות מילוי
+            כ-5 דקות מילוי
           </span>
           <span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            אפשר גם בעילום שם
+            אנונימי לגמרי (אפשר ללא שם)
           </span>
           <span><span class="req-star" aria-hidden="true">*</span> שדות המסומנים בכוכבית הם חובה</span>
         </div>
@@ -1151,6 +1151,13 @@
               </label>
             </div>
             <div class="option-row">
+              <input class="option-input" type="checkbox" id="q1_7" name="q1_intent" value="רצון לשינוי, להתחדשות או לתנועה חדשה בחיים">
+              <label class="option-label" for="q1_7">
+                <span class="option-control option-control--check" aria-hidden="true"></span>
+                <span>רצון לשינוי, להתחדשות או לתנועה חדשה בחיים</span>
+              </label>
+            </div>
+            <div class="option-row">
               <input class="option-input" type="checkbox" id="q1_6" name="q1_intent" value="סתם מתוך סקרנות, בלי מטרה מוגדרת">
               <label class="option-label" for="q1_6">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
@@ -1203,10 +1210,17 @@
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="radio" id="q2_4" name="q2_consistency" value="הספקתי מעט ימים ואני מתכנן/ת להשלים בקצב שלי">
+              <input class="option-input" type="radio" id="q2_4" name="q2_consistency" value="עשיתי ימים בודדים (1–5 ימים)">
               <label class="option-label" for="q2_4">
                 <span class="option-control option-control--radio" aria-hidden="true"></span>
-                <span>הספקתי מעט ימים ואני מתכנן/ת להשלים בקצב שלי</span>
+                <span>עשיתי ימים בודדים (1–5 ימים)</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q2_5" name="q2_consistency" value="לא הצלחתי להתמיד, אבל אני מתכנן/ת לחזור לתכנים בהמשך">
+              <label class="option-label" for="q2_5">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>לא הצלחתי להתמיד, אבל אני מתכנן/ת לחזור לתכנים בהמשך</span>
               </label>
             </div>
           </div>
@@ -1253,45 +1267,48 @@
           </div>
         </fieldset>
 
-        <!-- Q4 -->
-        <fieldset class="q-block" id="q4Group" data-required-group="q4_weeks">
+        <!-- Q4 (single choice, optional) -->
+        <fieldset class="q-block" id="q4Group">
           <legend class="q-title">
-            4. המסע חולק לשלושה שבועות — לאיזה מהם הכי התחברתם? <span class="req-star" aria-hidden="true">*</span>
+            4. המסע חולק לשלושה שבועות - לאיזה מהם הכי התחברתם?
+            <span class="badge-optional">רשות</span>
           </legend>
-          <span class="q-hint">אפשר לבחור יותר מתשובה אחת</span>
           <div class="options-grid">
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q4_1" name="q4_weeks" value="שבוע 1: לראות (נשימה, חושים, מה שכבר יש, רשות לרצות)">
+              <input class="option-input" type="radio" id="q4_1" name="q4_weeks" value="שבוע 1: לראות (נשימה, חושים, מה שכבר יש, רשות לרצות)">
               <label class="option-label" for="q4_1">
-                <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span><strong>שבוע 1: לראות</strong> — נשימה, חושים, מה שכבר יש, רשות לרצות</span>
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span><strong>שבוע 1: לראות</strong> - נשימה, חושים, מה שכבר יש, רשות לרצות</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q4_2" name="q4_weeks" value="שבוע 2: לשחרר (חוקים, פינוי, כסף, פחד, גבולות, קבלה)">
+              <input class="option-input" type="radio" id="q4_2" name="q4_weeks" value="שבוע 2: לשחרר (חוקים, פינוי, כסף, פחד, גבולות, קבלה)">
               <label class="option-label" for="q4_2">
-                <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span><strong>שבוע 2: לשחרר</strong> — חוקים, פינוי, כסף, פחד, גבולות, קבלה</span>
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span><strong>שבוע 2: לשחרר</strong> - חוקים, פינוי, כסף, פחד, גבולות, קבלה</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q4_3" name="q4_weeks" value="שבוע 3: ליצור ולהתרחב (מבט אחר, סקרנות, יצירה, ערך, עתיד)">
+              <input class="option-input" type="radio" id="q4_3" name="q4_weeks" value="שבוע 3: ליצור ולהתרחב (מבט אחר, סקרנות, יצירה, ערך, עתיד)">
               <label class="option-label" for="q4_3">
-                <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span><strong>שבוע 3: ליצור ולהתרחב</strong> — מבט אחר, סקרנות, יצירה, ערך, עתיד</span>
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span><strong>שבוע 3: ליצור ולהתרחב</strong> - מבט אחר, סקרנות, יצירה, ערך, עתיד</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q4_4" name="q4_weeks" value="התחברתי לכולם במידה דומה">
+              <input class="option-input" type="radio" id="q4_4" name="q4_weeks" value="התחברתי לכולם במידה דומה">
               <label class="option-label" for="q4_4">
-                <span class="option-control option-control--check" aria-hidden="true"></span>
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
                 <span>התחברתי לכולם במידה דומה</span>
               </label>
             </div>
-          </div>
-          <div id="q4-error" class="error-msg">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="שגיאה"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-            <span>בחרו לפחות אפשרות אחת כדי להמשיך.</span>
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q4_5" name="q4_weeks" value="לא היה שבוע אחד שהתחברתי אליו במיוחד">
+              <label class="option-label" for="q4_5">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>לא היה שבוע אחד שהתחברתי אליו במיוחד</span>
+              </label>
+            </div>
           </div>
         </fieldset>
 
@@ -1305,10 +1322,11 @@
         <h2 class="step-heading" id="step2Heading" tabindex="-1">שלב 2 מתוך 3 · התוכן, המדיטציות והמעטפת</h2>
         <p class="step-sub">השאלות הפתוחות כאן הן רשות — כתבו רק איפה שיש לכם משהו שחשוב לשתף.</p>
 
-        <!-- Q5 -->
-        <fieldset class="q-block" id="q5Group" data-required-group="q5_meditations">
+        <!-- Q5 (multi-select, optional) -->
+        <fieldset class="q-block" id="q5Group">
           <legend class="q-title">
-            5. המדיטציות שילבו כמה סוגי חוויות. מה הכי עבד לכם בהקלטות? <span class="req-star" aria-hidden="true">*</span>
+            5. באילו מרכיבים של המדיטציות הרגשתם את הערך המשמעותי ביותר?
+            <span class="badge-optional">רשות</span>
           </legend>
           <span class="q-hint">אפשר לבחור יותר מתשובה אחת</span>
           <div class="options-grid">
@@ -1341,6 +1359,20 @@
               </label>
             </div>
             <div class="option-row">
+              <input class="option-input" type="checkbox" id="q5_5" name="q5_meditations" value="השילוב בין המרכיבים הוא שעבד עבורי">
+              <label class="option-label" for="q5_5">
+                <span class="option-control option-control--check" aria-hidden="true"></span>
+                <span>השילוב בין המרכיבים הוא שעבד עבורי</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="checkbox" id="q5_6" name="q5_meditations" value="לא התחברתי במיוחד לאף אחד מהמרכיבים">
+              <label class="option-label" for="q5_6">
+                <span class="option-control option-control--check" aria-hidden="true"></span>
+                <span>לא התחברתי במיוחד לאף אחד מהמרכיבים</span>
+              </label>
+            </div>
+            <div class="option-row">
               <input class="option-input" type="checkbox" id="q5_other_cb" name="q5_meditations" value="אחר" aria-controls="q5OtherWrap" aria-expanded="false">
               <label class="option-label" for="q5_other_cb">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
@@ -1352,87 +1384,102 @@
             <label class="q-hint" for="q5_other_text" style="margin-block-end:6px;">מה עוד עבד לכם טוב בהקלטות?</label>
             <input class="text-input" type="text" id="q5_other_text" name="q5_other_text" placeholder="כתבו כאן..." enterkeyhint="next" maxlength="200">
           </div>
-          <div id="q5-error" class="error-msg">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="שגיאה"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-            <span>בחרו לפחות אפשרות אחת כדי להמשיך.</span>
-          </div>
         </fieldset>
 
-        <!-- Q6 (merged 5 & 7) -->
+        <!-- Q6 -->
         <div class="q-block">
           <label class="q-title" for="q6_weeks_chapters">
-            6. היה שבוע או פרק ספציפי שפחות התחברתם אליו — או להפך, שנשאר איתכם במיוחד? למה?
+            6. היה שבוע או פרק ספציפי שפחות התחברתם אליו - או להפך, שנשאר איתכם במיוחד? למה?
             <span class="badge-optional">רשות</span>
           </label>
           <textarea class="text-area" id="q6_weeks_chapters" name="q6_weeks_chapters" placeholder="אפשר לכתוב בחופשיות מה הרגיש מדויק או מה פחות עבד..."></textarea>
         </div>
 
-        <!-- Q7 (was 8) -->
-        <fieldset class="q-block" id="q7Group" data-required-group="q7_tasks">
+        <!-- Q7 (multi-select, optional) -->
+        <fieldset class="q-block" id="q7Group">
           <legend class="q-title">
-            7. איך הרגישו לכם משימות העומק היומיות (מבחינת עומס, רלוונטיות ותוכן)? <span class="req-star" aria-hidden="true">*</span>
+            7. איך הרגישו לכם משימות העומק היומיות?
+            <span class="badge-optional">רשות</span>
           </legend>
           <span class="q-hint">אפשר לבחור יותר מתשובה אחת</span>
           <div class="options-grid">
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q7_1" name="q7_tasks" value="מדויקות ועמוקות, הוסיפו המון מעבר למדיטציה">
+              <input class="option-input" type="checkbox" id="q7_1" name="q7_tasks" value="הן היו משמעותיות והוסיפו עומק למדיטציות">
               <label class="option-label" for="q7_1">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span>מדויקות ועמוקות, הוסיפו המון מעבר למדיטציה</span>
+                <span>הן היו משמעותיות והוסיפו עומק למדיטציות</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q7_2" name="q7_tasks" value="לפעמים הרגישו עמוסות או תובעניות מדי ביחס ליומיום">
+              <input class="option-input" type="checkbox" id="q7_2" name="q7_tasks" value="הן עזרו לי לחבר את החוויה לחיים עצמם">
               <label class="option-label" for="q7_2">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span>לפעמים הרגישו עמוסות או תובעניות מדי ביחס ליומיום</span>
+                <span>הן עזרו לי לחבר את החוויה לחיים עצמם</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q7_3" name="q7_tasks" value="חלקן הרגישו לי פחות רלוונטיות למקום שבו אני נמצא/ת כרגע">
+              <input class="option-input" type="checkbox" id="q7_3" name="q7_tasks" value="חלקן הרגישו עמוסות או תובעניות מדי">
               <label class="option-label" for="q7_3">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span>חלקן הרגישו לי פחות רלוונטיות למקום שבו אני נמצא/ת כרגע</span>
+                <span>חלקן הרגישו עמוסות או תובעניות מדי</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q7_4" name="q7_tasks" value="התחברתי יותר למשימות ההתבוננות והכתיבה מאשר למשימות העשייה">
+              <input class="option-input" type="checkbox" id="q7_4" name="q7_tasks" value="חלקן הרגישו פחות רלוונטיות עבורי">
               <label class="option-label" for="q7_4">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span>התחברתי יותר למשימות ההתבוננות והכתיבה מאשר למשימות העשייה</span>
+                <span>חלקן הרגישו פחות רלוונטיות עבורי</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="checkbox" id="q7_5" name="q7_tasks" value="התחברתי יותר למשימות הפרקטיות והמעשיות">
+              <input class="option-input" type="checkbox" id="q7_5" name="q7_tasks" value="העדפתי את המשימות המעשיות על פני הכתיבה וההתבוננות">
               <label class="option-label" for="q7_5">
                 <span class="option-control option-control--check" aria-hidden="true"></span>
-                <span>התחברתי יותר למשימות הפרקטיות והמעשיות</span>
+                <span>העדפתי את המשימות המעשיות על פני הכתיבה וההתבוננות</span>
               </label>
             </div>
-          </div>
-          <div id="q7-error" class="error-msg">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="שגיאה"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
-            <span>בחרו לפחות אפשרות אחת כדי להמשיך.</span>
+            <div class="option-row">
+              <input class="option-input" type="checkbox" id="q7_6" name="q7_tasks" value="העדפתי את משימות הכתיבה וההתבוננות על פני המשימות המעשיות">
+              <label class="option-label" for="q7_6">
+                <span class="option-control option-control--check" aria-hidden="true"></span>
+                <span>העדפתי את משימות הכתיבה וההתבוננות על פני המשימות המעשיות</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="checkbox" id="q7_7" name="q7_tasks" value="השילוב ביניהן היה מוצלח">
+              <label class="option-label" for="q7_7">
+                <span class="option-control option-control--check" aria-hidden="true"></span>
+                <span>השילוב ביניהן היה מוצלח</span>
+              </label>
+            </div>
           </div>
         </fieldset>
 
-        <!-- Q8 (was 9) -->
+        <!-- Q8 -->
         <div class="q-block">
           <label class="q-title" for="q8_missing_topic">
-            8. האם יש נושא או כיוון שהרגשתם שהיה חסר במסע — או נושא שתפס יותר מדי מקום?
+            8. האם יש נושא או כיוון שהרגשתם שהיה חסר במסע - או נושא שתפס יותר מדי מקום?
             <span class="badge-optional">רשות</span>
           </label>
           <textarea class="text-area" id="q8_missing_topic" name="q8_missing_topic" placeholder="כתבו כאן אם עולה משהו..."></textarea>
         </div>
 
-        <!-- Q9 (was 10) -->
+        <!-- Q9 (split: structure & length) -->
         <div class="q-block">
-          <label class="q-title" for="q9_envelope">
-            9. כמה מילים על המעטפת (אורך המדיטציות, הקבוצה השקטה בוואטסאפ, סקר הערב):
+          <label class="q-title" for="q9_structure">
+            9. איך הרגיש לכם מבנה המסע מבחינת אורך המדיטציות והמשימות היומיות?
             <span class="badge-optional">רשות</span>
           </label>
-          <span class="q-hint">מה עבד טוב ומה כדאי לשפר?</span>
-          <textarea class="text-area" id="q9_envelope" name="q9_envelope" placeholder="אורך, שעות שליחה, הקבוצה, הסקר..."></textarea>
+          <textarea class="text-area" id="q9_structure" name="q9_structure" placeholder="ארוך מדי, קצר מדי, בדיוק במינון הנכון..."></textarea>
+        </div>
+
+        <!-- Q10 (split: WhatsApp group & morning message) -->
+        <div class="q-block">
+          <label class="q-title" for="q10_whatsapp">
+            10. איך הרגישה לכם המסגרת הקבוצתית בוואטסאפ (הקבוצה השקטה, הודעת הבוקר ב-7:00 וסימון האימוג׳י בסיום)?
+            <span class="badge-optional">רשות</span>
+          </label>
+          <textarea class="text-area" id="q10_whatsapp" name="q10_whatsapp" placeholder="מה עזר לכם להתמיד ומה הייתם משנים..."></textarea>
         </div>
 
         <div class="step-actions">
@@ -1446,101 +1493,147 @@
         <h2 class="step-heading" id="step3Heading" tabindex="-1">שלב 3 מתוך 3 · מבט לאחור והמלצה</h2>
         <p class="step-sub">עוד רגע מסיימים — תודה שאתם כאן.</p>
 
-        <!-- Q10 (was 11) -->
+        <!-- Q11 -->
         <div class="q-block">
-          <label class="q-title" for="q10_shift">
-            10. אם מסתכלים אחורה על 21 הימים האלה — האם משהו זז, נפתח או השתנה אצלכם (בתחושה, בנקודת המבט או בחיים עצמם)?
+          <label class="q-title" for="q11_shift">
+            11. אם מסתכלים אחורה על 21 הימים האלה - האם משהו זז, נפתח או השתנה אצלכם (בתחושה, בנקודת המבט או בחיים עצמם)?
             <span class="badge-optional">רשות</span>
           </label>
-          <textarea class="text-area" id="q10_shift" name="q10_shift" placeholder="גם שינוי קטן או עדין נחשב..."></textarea>
+          <textarea class="text-area" id="q11_shift" name="q11_shift" placeholder="גם שינוי קטן או עדין נחשב..."></textarea>
         </div>
 
-        <!-- Q11 (was 12) -->
-        <fieldset class="q-block" id="q11Group" data-required-group="q11_nps">
+        <!-- Q12 (NPS) -->
+        <fieldset class="q-block" id="q12Group" data-required-group="q12_nps">
           <legend class="q-title">
-            11. האם הייתם ממליצים על המסע לחבר/ה? <span class="req-star" aria-hidden="true">*</span>
+            12. האם הייתם ממליצים על המסע לחבר/ה? <span class="req-star" aria-hidden="true">*</span>
           </legend>
           <div class="scale-grid scale-grid--10">
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_1" name="q11_nps" value="1" required><label class="scale-label" for="q11_1"><svg class="scale-face" aria-hidden="true"><use href="#face-1"/></svg><span>1</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_2" name="q11_nps" value="2"><label class="scale-label" for="q11_2"><svg class="scale-face" aria-hidden="true"><use href="#face-1"/></svg><span>2</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_3" name="q11_nps" value="3"><label class="scale-label" for="q11_3"><svg class="scale-face" aria-hidden="true"><use href="#face-1"/></svg><span>3</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_4" name="q11_nps" value="4"><label class="scale-label" for="q11_4"><svg class="scale-face" aria-hidden="true"><use href="#face-2"/></svg><span>4</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_5" name="q11_nps" value="5"><label class="scale-label" for="q11_5"><svg class="scale-face" aria-hidden="true"><use href="#face-2"/></svg><span>5</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_6" name="q11_nps" value="6"><label class="scale-label" for="q11_6"><svg class="scale-face" aria-hidden="true"><use href="#face-3"/></svg><span>6</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_7" name="q11_nps" value="7"><label class="scale-label" for="q11_7"><svg class="scale-face" aria-hidden="true"><use href="#face-3"/></svg><span>7</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_8" name="q11_nps" value="8"><label class="scale-label" for="q11_8"><svg class="scale-face" aria-hidden="true"><use href="#face-4"/></svg><span>8</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_9" name="q11_nps" value="9"><label class="scale-label" for="q11_9"><svg class="scale-face" aria-hidden="true"><use href="#face-5"/></svg><span>9</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q11_10" name="q11_nps" value="10"><label class="scale-label" for="q11_10"><svg class="scale-face" aria-hidden="true"><use href="#face-5"/></svg><span>10</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_1" name="q12_nps" value="1" required><label class="scale-label" for="q12_1"><svg class="scale-face" aria-hidden="true"><use href="#face-1"/></svg><span>1</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_2" name="q12_nps" value="2"><label class="scale-label" for="q12_2"><svg class="scale-face" aria-hidden="true"><use href="#face-1"/></svg><span>2</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_3" name="q12_nps" value="3"><label class="scale-label" for="q12_3"><svg class="scale-face" aria-hidden="true"><use href="#face-1"/></svg><span>3</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_4" name="q12_nps" value="4"><label class="scale-label" for="q12_4"><svg class="scale-face" aria-hidden="true"><use href="#face-2"/></svg><span>4</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_5" name="q12_nps" value="5"><label class="scale-label" for="q12_5"><svg class="scale-face" aria-hidden="true"><use href="#face-2"/></svg><span>5</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_6" name="q12_nps" value="6"><label class="scale-label" for="q12_6"><svg class="scale-face" aria-hidden="true"><use href="#face-3"/></svg><span>6</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_7" name="q12_nps" value="7"><label class="scale-label" for="q12_7"><svg class="scale-face" aria-hidden="true"><use href="#face-3"/></svg><span>7</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_8" name="q12_nps" value="8"><label class="scale-label" for="q12_8"><svg class="scale-face" aria-hidden="true"><use href="#face-4"/></svg><span>8</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_9" name="q12_nps" value="9"><label class="scale-label" for="q12_9"><svg class="scale-face" aria-hidden="true"><use href="#face-5"/></svg><span>9</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_10" name="q12_nps" value="10"><label class="scale-label" for="q12_10"><svg class="scale-face" aria-hidden="true"><use href="#face-5"/></svg><span>10</span></label></div>
           </div>
           <div class="scale-anchors" aria-hidden="true">
             <span>1 · פחות סביר</span>
             <span>10 · לגמרי ממליץ/ה</span>
           </div>
-          <div id="q11-error" class="error-msg">
+          <div id="q12-error" class="error-msg">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="שגיאה"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
             <span>בחרו ציון בין 1 ל-10.</span>
           </div>
         </fieldset>
 
-        <!-- Q12 (was 13) -->
-        <div class="q-block">
-          <label class="q-title" for="q12_quote">
-            12. ואם מישהו היה שואל אתכם ״מה זה בעצם המסע הזה ואיך היה לך?״ — מה הייתם עונים לו בשני משפטים?
-            <span class="badge-optional">רשות</span>
-          </label>
-          <textarea class="text-area" id="q12_quote" name="q12_quote" placeholder="בשתי שורות במילים שלכם..."></textarea>
-        </div>
-
-        <!-- Q13 (was 14) -->
-        <fieldset class="q-block" id="q13Group" data-required-group="q13_quote_permission">
+        <!-- Q13 (NEW: value for money, optional) -->
+        <fieldset class="q-block" id="q13ValueGroup">
           <legend class="q-title">
-            13. אפשר לצטט את המשפט שכתבתם בשאלה הקודמת בעמוד של המסע או ברשתות? <span class="req-star" aria-hidden="true">*</span>
+            13. בהתחשב במה שקיבלתם במסע, איך הרגישה לכם התמורה ביחס למחיר ששילמתם?
+            <span class="badge-optional">רשות</span>
           </legend>
           <div class="options-grid">
             <div class="option-row">
-              <input class="option-input" type="radio" id="q13_1" name="q13_quote_permission" value="כן, בשמחה — עם השם המלא שלי" required>
-              <label class="option-label" for="q13_1">
+              <input class="option-input" type="radio" id="q13v_1" name="q13_value" value="קיבלתי הרבה יותר ממה שציפיתי">
+              <label class="option-label" for="q13v_1">
                 <span class="option-control option-control--radio" aria-hidden="true"></span>
-                <span>כן, בשמחה — עם השם המלא שלי</span>
+                <span>קיבלתי הרבה יותר ממה שציפיתי</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="radio" id="q13_2" name="q13_quote_permission" value="כן — עם שם פרטי בלבד / ראשי תיבות">
-              <label class="option-label" for="q13_2">
+              <input class="option-input" type="radio" id="q13v_2" name="q13_value" value="קיבלתי בדיוק את מה שציפיתי ואף יותר">
+              <label class="option-label" for="q13v_2">
                 <span class="option-control option-control--radio" aria-hidden="true"></span>
-                <span>כן — עם שם פרטי בלבד / ראשי תיבות</span>
+                <span>קיבלתי בדיוק את מה שציפיתי ואף יותר</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="radio" id="q13_3" name="q13_quote_permission" value="כן — בעילום שם">
-              <label class="option-label" for="q13_3">
+              <input class="option-input" type="radio" id="q13v_3" name="q13_value" value="התמורה הייתה הוגנת ביחס למחיר">
+              <label class="option-label" for="q13v_3">
                 <span class="option-control option-control--radio" aria-hidden="true"></span>
-                <span>כן — בעילום שם</span>
+                <span>התמורה הייתה הוגנת ביחס למחיר</span>
               </label>
             </div>
             <div class="option-row">
-              <input class="option-input" type="radio" id="q13_4" name="q13_quote_permission" value="מעדיף/ה שזה יישאר רק בינינו">
-              <label class="option-label" for="q13_4">
+              <input class="option-input" type="radio" id="q13v_4" name="q13_value" value="ציפיתי לקבל יותר">
+              <label class="option-label" for="q13v_4">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>ציפיתי לקבל יותר</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q13v_5" name="q13_value" value="קשה לי להעריך">
+              <label class="option-label" for="q13v_5">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>קשה לי להעריך</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Q14 (quote) -->
+        <div class="q-block">
+          <label class="q-title" for="q14_quote">
+            14. ואם מישהו היה שואל אתכם ״מה זה בעצם המסע הזה ואיך היה לך?״ - מה הייתם עונים לו בשני משפטים?
+            <span class="badge-optional">רשות</span>
+          </label>
+          <textarea class="text-area" id="q14_quote" name="q14_quote" placeholder="בשתי שורות במילים שלכם..."></textarea>
+        </div>
+
+        <!-- Q15 (quote permission) -->
+        <fieldset class="q-block" id="q15Group" data-required-group="q15_quote_permission">
+          <legend class="q-title">
+            15. אפשר לצטט את המשפט שכתבתם בשאלה הקודמת בעמוד של המסע או ברשתות? <span class="req-star" aria-hidden="true">*</span>
+          </legend>
+          <span class="q-hint">אם תאשרו, אשתמש בתשובה שלכם כפי שנכתבה, או עם עריכה לשונית קלה בלבד, בלי לשנות את המשמעות.</span>
+          <div class="options-grid">
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q15_1" name="q15_quote_permission" value="כן, בשמחה - עם השם המלא שלי" required>
+              <label class="option-label" for="q15_1">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>כן, בשמחה - עם השם המלא שלי</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q15_2" name="q15_quote_permission" value="כן - עם שם פרטי בלבד / ראשי תיבות">
+              <label class="option-label" for="q15_2">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>כן - עם שם פרטי בלבד / ראשי תיבות</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q15_3" name="q15_quote_permission" value="כן - בעילום שם">
+              <label class="option-label" for="q15_3">
+                <span class="option-control option-control--radio" aria-hidden="true"></span>
+                <span>כן - בעילום שם</span>
+              </label>
+            </div>
+            <div class="option-row">
+              <input class="option-input" type="radio" id="q15_4" name="q15_quote_permission" value="מעדיף/ה שזה יישאר רק בינינו">
+              <label class="option-label" for="q15_4">
                 <span class="option-control option-control--radio" aria-hidden="true"></span>
                 <span>מעדיף/ה שזה יישאר רק בינינו</span>
               </label>
             </div>
           </div>
-          <div id="q13-error" class="error-msg">
+          <div id="q15-error" class="error-msg">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="שגיאה"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
             <span>בחרו אפשרות אחת כדי שנדע איך לשמור על הפרטיות שלכם.</span>
           </div>
 
-          <!-- Q14 (Conditional Name field — shown only if quote with full name or first name/initials is chosen) -->
+          <!-- Q16 (Conditional Name field — shown only if quote with full name or first name/initials is chosen) -->
           <div class="conditional-block" id="nameReveal" hidden>
-            <label class="q-title" for="q14_name" id="nameLabel" style="font-size:1rem;">
+            <label class="q-title" for="q16_name" id="nameLabel" style="font-size:1rem;">
               איך לרשום את השם שלכם ליד הציטוט?
             </label>
             <input
               class="text-input"
               type="text"
-              id="q14_name"
-              name="q14_name"
+              id="q16_name"
+              name="q16_name"
               autocomplete="name"
               enterkeyhint="done"
               maxlength="100"
@@ -1637,13 +1730,13 @@
       wireOtherToggle('q1_other_cb', 'q1OtherWrap', 'q1_other_text');
       wireOtherToggle('q5_other_cb', 'q5OtherWrap', 'q5_other_text');
 
-      // ---- Conditional Name field (Q13 -> Q14) ----
+      // ---- Conditional Name field (Q15 -> Q16) ----
       const nameReveal = document.getElementById('nameReveal');
-      const nameInput = document.getElementById('q14_name');
+      const nameInput = document.getElementById('q16_name');
       const nameLabel = document.getElementById('nameLabel');
-      const q13Radios = form.querySelectorAll('input[name="q13_quote_permission"]');
+      const q15Radios = form.querySelectorAll('input[name="q15_quote_permission"]');
 
-      q13Radios.forEach((radio) => {
+      q15Radios.forEach((radio) => {
         radio.addEventListener('change', () => {
           const val = radio.value;
           const wantsFull = val.includes('השם המלא');
@@ -1809,17 +1902,19 @@
           q1_intent: getCheckedValues('q1_intent', 'q1_other_text'),
           q2_consistency: getRadioValue('q2_consistency'),
           q3_overall: getRadioValue('q3_overall'),
-          q4_weeks: getCheckedValues('q4_weeks'),
+          q4_weeks: getRadioValue('q4_weeks'),
           q5_meditations: getCheckedValues('q5_meditations', 'q5_other_text'),
           q6_weeks_chapters: document.getElementById('q6_weeks_chapters').value.trim(),
           q7_tasks: getCheckedValues('q7_tasks'),
           q8_missing_topic: document.getElementById('q8_missing_topic').value.trim(),
-          q9_envelope: document.getElementById('q9_envelope').value.trim(),
-          q10_shift: document.getElementById('q10_shift').value.trim(),
-          q11_nps: getRadioValue('q11_nps'),
-          q12_quote: document.getElementById('q12_quote').value.trim(),
-          q13_quote_permission: getRadioValue('q13_quote_permission'),
-          q14_name: document.getElementById('q14_name').value.trim()
+          q9_structure: document.getElementById('q9_structure').value.trim(),
+          q10_whatsapp: document.getElementById('q10_whatsapp').value.trim(),
+          q11_shift: document.getElementById('q11_shift').value.trim(),
+          q12_nps: getRadioValue('q12_nps'),
+          q13_value: getRadioValue('q13_value'),
+          q14_quote: document.getElementById('q14_quote').value.trim(),
+          q15_quote_permission: getRadioValue('q15_quote_permission'),
+          q16_name: document.getElementById('q16_name').value.trim()
         };
 
         // Local backup
