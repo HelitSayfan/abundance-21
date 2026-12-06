@@ -2353,21 +2353,18 @@
           <span style="font-weight:400; opacity:0.85; font-size:0.92em; letter-spacing:0.02em;">69 <small
               style="font-size:0.8em;">₪</small></span>
         </a>
-        <div
-          style="padding:12px 14px; border-radius:14px; background:rgba(35,68,68,0.05); border:1px dashed rgba(35,68,68,0.22); font-size:13px; line-height:1.55; color:var(--deep); text-align:center;">
-          <div style="font-weight:700; margin-bottom:4px; font-size:13px; color:var(--teal);">או העברה ישירה ב-Bit /
-            PayBox:</div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:4px; flex-wrap:wrap;">
+        <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(35,68,68,0.1); text-align:center;">
+          <div style="font-size:14.5px; color:var(--muted); line-height:1.55; margin-bottom:10px;">
+            או העברה ישירה ב-Bit / PayBox אל
             <a href="tel:0506536444"
-              style="font-weight:700; font-size:15.5px; letter-spacing:0.04em; color:var(--deep); text-decoration:none; direction:ltr; unicode-bidi:isolate;">050-6536444</a>
-            <span style="font-size:12.5px; color:var(--muted);">(הלית סייפן)</span>
-            <button type="button" id="btnCopyPhone"
-              style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; border:1px solid rgba(35,68,68,0.22); background:#fff; color:var(--deep); font:600 12px 'Heebo',sans-serif; cursor:pointer;">
-              <span id="copyPhoneText">העתקה</span>
-            </button>
+              style="font-weight:700; color:var(--deep); text-decoration:none; direction:ltr; unicode-bidi:isolate;">050-6536444</a>
+            (הלית סייפן)
           </div>
-          <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">סכום: 69 ₪ · נזהה את התשלום לפי השם שלכם
-            ונאשר בוואטסאפ</div>
+          <button type="button" id="btnCopyPhone"
+            style="display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 18px; border-radius:999px; border:1.5px solid rgba(35,68,68,0.22); background:#fff; color:var(--deep); font:600 14px 'Heebo',sans-serif; cursor:pointer; transition:background .2s, border-color .2s;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span id="copyPhoneText">העתקת המספר</span>
+          </button>
         </div>
         <button type="button" class="btn-cancel-modal" data-close-modal style="margin-top:12px;">סגירה וחזרה
           לאתר</button>
@@ -2805,10 +2802,10 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
           }
-          if (copyPhoneText) copyPhoneText.textContent = 'הועתק!';
+          if (copyPhoneText) copyPhoneText.textContent = 'המספר הועתק!';
           btnCopyPhone.style.background = 'var(--light-green)';
           setTimeout(() => {
-            if (copyPhoneText) copyPhoneText.textContent = 'העתקה';
+            if (copyPhoneText) copyPhoneText.textContent = 'העתקת המספר';
             btnCopyPhone.style.background = '#fff';
           }, 2500);
         } catch (_) {}
