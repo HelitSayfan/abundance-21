@@ -2343,38 +2343,41 @@
         <h3 style="font-size:23px; font-weight:800; color:var(--deep); margin-bottom:6px; line-height:1.2;">איזה כיף,
           <span id="successName"></span>! ✨
         </h3>
-        <p style="color:var(--muted); font-size:14.5px; line-height:1.5; margin-bottom:14px;">
-          הפרטים נקלטו בהצלחה למחזור ה-10 בינואר.<br>
-          <span id="successRedirectMsg">להשלמת ההצטרפות (69 ₪), העבירו ב-Bit או ב-PayBox:</span>
+        <p style="color:var(--muted); font-size:15px; line-height:1.5; margin-bottom:16px;">
+          <span id="successRedirectMsg">הפרטים נקלטו בהצלחה למחזור ה-10 בינואר.</span>
         </p>
 
         <div
-          style="padding:14px; border-radius:16px; background:rgba(35,68,68,0.05); border:1px solid rgba(35,68,68,0.14); text-align:center; margin-bottom:12px;">
-          <div style="font-size:13px; font-weight:700; color:var(--teal); margin-bottom:4px;">1. העברה של 69 ₪ ב-Bit או ב-PayBox אל:</div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin:6px 0 10px;">
-            <a href="tel:0506536444"
-              style="font-weight:800; font-size:20px; letter-spacing:0.04em; color:var(--deep); text-decoration:none; direction:ltr; unicode-bidi:isolate;">050-6536444</a>
-            <span style="font-size:13px; color:var(--muted);">(הלית סייפן)</span>
+          style="padding:18px 16px; border-radius:16px; background:rgba(35,68,68,0.045); border:1px solid rgba(35,68,68,0.12); text-align:center; margin-bottom:14px;">
+          <div style="font-size:15.5px; font-weight:600; color:var(--deep); line-height:1.5; margin-bottom:10px;">
+            להשלמת ההצטרפות, פתחו את Bit או PayBox והעבירו <strong>69 ₪</strong> אל:
           </div>
-          <button type="button" id="btnCopyPhone"
-            style="display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 18px; border-radius:999px; border:1.5px solid rgba(35,68,68,0.24); background:#fff; color:var(--deep); font:600 14px 'Heebo',sans-serif; cursor:pointer; transition:background .2s, border-color .2s;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <div style="font-size:15px; color:var(--muted); margin-bottom:14px;">
+            <a href="tel:0506536444"
+              style="font-weight:700; color:var(--deep); text-decoration:none; direction:ltr; unicode-bidi:isolate;">050-6536444</a>
+            <span> (הלית סייפן)</span>
+          </div>
+          <button type="button" id="btnCopyPhone" class="btn btn--submit btn--no-arrow"
+            style="display:inline-flex; width:100%; align-items:center; justify-content:center; gap:8px; padding:13px 18px; border-radius:999px; border:0; background:var(--deep); color:#fff; font:600 15.5px 'Heebo',sans-serif; cursor:pointer; box-shadow:none !important; transition:background .2s;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span id="copyPhoneText">העתקת המספר</span>
           </button>
         </div>
 
-        <a id="btnWaConfirm"
-          href="https://api.whatsapp.com/send?phone=972506536444&text=%D7%94%D7%99%D7%99%20%D7%94%D7%9C%D7%99%D7%AA%2C%20%D7%A0%D7%A8%D7%A9%D7%9E%D7%AA%D7%99%20%D7%95%D7%94%D7%A2%D7%91%D7%A8%D7%AA%D7%99%2069%20%E2%82%AA%20%D7%9C%D7%9E%D7%97%D7%96%D7%95%D7%A8%2010%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8"
-          target="_blank" rel="noopener noreferrer" class="btn btn--submit btn--no-arrow"
-          style="display:inline-flex; width:100%; justify-content:center; align-items:center; gap:8px; padding:13px 18px; font-size:15px; font-weight:700; text-decoration:none; box-sizing:border-box; background:var(--deep); color:#fff; box-shadow:none !important; margin-bottom:8px;">
-          <span>2. העברתי, שלחו לי אישור בוואטסאפ</span>
-        </a>
-        <div style="font-size:12px; color:var(--muted); line-height:1.45; margin-bottom:10px;">
-          אפשר גם פשוט להמתין - נזהה את ההעברה לפי השם שלכם ונאשר בוואטסאפ.
-        </div>
+        <p style="font-size:13.5px; color:var(--muted); line-height:1.55; margin-bottom:12px;">
+          אין צורך לחזור לעמוד הזה - ברגע שההעברה תתקבל, אאשר לכם בוואטסאפ.
+        </p>
 
-        <button type="button" class="btn-cancel-modal" data-close-modal style="margin-top:4px;">סגירה וחזרה
-          לאתר</button>
+        <div style="display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <a id="btnWaConfirm"
+            href="https://api.whatsapp.com/send?phone=972506536444&text=%D7%94%D7%99%D7%99%20%D7%94%D7%9C%D7%99%D7%AA%2C%20%D7%A0%D7%A8%D7%A9%D7%9E%D7%AA%D7%99%20%D7%9C%D7%9E%D7%97%D7%96%D7%95%D7%A8%2010%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8"
+            target="_blank" rel="noopener noreferrer"
+            style="font-size:13.5px; color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px;">
+            לשאלה בוואטסאפ
+          </a>
+          <span style="color:rgba(35,68,68,.25);" aria-hidden="true">·</span>
+          <button type="button" class="btn-cancel-modal" data-close-modal style="margin:0; width:auto; padding:4px 0;">סגירה וחזרה לאתר</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2773,7 +2776,7 @@
           }
 
           if (successRedirectMsg) {
-            successRedirectMsg.textContent = 'להשלמת ההצטרפות (69 ₪), העבירו ב-Bit או ב-PayBox:';
+            successRedirectMsg.textContent = 'הפרטים נקלטו בהצלחה למחזור ה-10 בינואר.';
           }
 
         } catch (saveErr) {
@@ -2809,14 +2812,12 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
           }
-          if (copyPhoneText) copyPhoneText.textContent = 'המספר הועתק!';
-          btnCopyPhone.style.background = 'var(--light-green)';
-          btnCopyPhone.style.borderColor = 'var(--deep)';
+          if (copyPhoneText) copyPhoneText.textContent = 'המספר הועתק! פתחו את Bit או PayBox';
+          btnCopyPhone.style.background = 'var(--teal)';
           setTimeout(() => {
             if (copyPhoneText) copyPhoneText.textContent = 'העתקת המספר';
-            btnCopyPhone.style.background = '#fff';
-            btnCopyPhone.style.borderColor = 'rgba(35,68,68,0.24)';
-          }, 2500);
+            btnCopyPhone.style.background = 'var(--deep)';
+          }, 3000);
         } catch (_) {}
       });
     }
