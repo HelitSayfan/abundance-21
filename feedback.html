@@ -6,8 +6,8 @@
   <title>איך היה המסע שלכם ב״להעיר את השפע״? | שאלון סיום</title>
   <meta name="description" content="שאלון משוב קצר לסיום המסע להעיר את השפע — 21 ימים עם הלית סייפן אלטמן.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="only light">
-  <meta name="supported-color-schemes" content="light">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
   <meta name="theme-color" content="#234444">
 
   <!-- Favicon -->
@@ -34,7 +34,7 @@
 
   <style>
     :root, html, body {
-      color-scheme: only light !important;
+      color-scheme: light dark;
     }
 
     :root {
@@ -1045,6 +1045,108 @@
         font-size: 0.96rem;
       }
     }
+
+    /* Intentional Dark Mode (for phones in Dark Mode / Samsung Internet) */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #162b2b;
+        --ink: #ecf3f0;
+        --muted: #a6c1bc;
+        --error: #ff9f94;
+        --error-bg: rgba(184, 50, 39, .18);
+      }
+
+      body {
+        background: linear-gradient(180deg, #0f1e1e 0%, #132626 55%, #0f1f1f 100%);
+        color: var(--ink);
+      }
+
+      .blob {
+        opacity: .16;
+      }
+
+      .intro-card,
+      .step-card,
+      .success-card {
+        background: rgba(23, 44, 44, .94);
+        border-color: rgba(157, 202, 194, .18);
+        box-shadow: 0 20px 48px -24px rgba(0, 0, 0, .55);
+      }
+
+      .intro-title,
+      .step-heading,
+      .q-title,
+      .success-card h2 {
+        color: #f2f7f5;
+      }
+
+      .intro-eyebrow,
+      .success-sign,
+      .icon {
+        color: var(--sage);
+      }
+
+      .badge-optional {
+        background: rgba(157, 202, 194, .14);
+        color: var(--mint);
+        border-color: rgba(157, 202, 194, .22);
+      }
+
+      .stepper {
+        background: rgba(14, 30, 30, .95);
+        border-color: rgba(157, 202, 194, .22);
+      }
+
+      .option-label,
+      .scale-label,
+      .text-input,
+      .text-area {
+        background: #1d3636;
+        border-color: rgba(157, 202, 194, .22);
+        color: #eef5f2;
+      }
+
+      .option-label:hover,
+      .scale-label:hover {
+        background: #244444;
+        border-color: var(--sage);
+      }
+
+      .option-input:checked + .option-label,
+      .option-input:checked + .scale-label {
+        background: var(--sage);
+        border-color: var(--sage);
+        color: #102020;
+      }
+
+      .text-input::placeholder,
+      .text-area::placeholder {
+        color: rgba(236, 243, 240, .48);
+      }
+
+      .btn-primary {
+        background: var(--sage);
+        color: #102020;
+      }
+
+      .btn-primary:hover {
+        background: var(--mint);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--mint);
+        border-color: rgba(157, 202, 194, .35);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(157, 202, 194, .12);
+      }
+
+      footer a {
+        color: var(--sage);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1281,23 +1383,23 @@
           <div class="scale-grid scale-grid--5">
             <div class="scale-item">
               <input class="option-input" type="radio" id="q3_1" name="q3_overall" value="1" required>
-              <label class="scale-label" for="q3_1"><img class=\"scale-face\" src=\"assets/face-1.svg\" alt=\"\" aria-hidden=\"true\"><span>1</span></label>
+              <label class="scale-label" for="q3_1"><img class="scale-face" src="assets/face-1.svg" alt="" aria-hidden="true"><span>1</span></label>
             </div>
             <div class="scale-item">
               <input class="option-input" type="radio" id="q3_2" name="q3_overall" value="2">
-              <label class="scale-label" for="q3_2"><img class=\"scale-face\" src=\"assets/face-2.svg\" alt=\"\" aria-hidden=\"true\"><span>2</span></label>
+              <label class="scale-label" for="q3_2"><img class="scale-face" src="assets/face-2.svg" alt="" aria-hidden="true"><span>2</span></label>
             </div>
             <div class="scale-item">
               <input class="option-input" type="radio" id="q3_3" name="q3_overall" value="3">
-              <label class="scale-label" for="q3_3"><img class=\"scale-face\" src=\"assets/face-3.svg\" alt=\"\" aria-hidden=\"true\"><span>3</span></label>
+              <label class="scale-label" for="q3_3"><img class="scale-face" src="assets/face-3.svg" alt="" aria-hidden="true"><span>3</span></label>
             </div>
             <div class="scale-item">
               <input class="option-input" type="radio" id="q3_4" name="q3_overall" value="4">
-              <label class="scale-label" for="q3_4"><img class=\"scale-face\" src=\"assets/face-4.svg\" alt=\"\" aria-hidden=\"true\"><span>4</span></label>
+              <label class="scale-label" for="q3_4"><img class="scale-face" src="assets/face-4.svg" alt="" aria-hidden="true"><span>4</span></label>
             </div>
             <div class="scale-item">
               <input class="option-input" type="radio" id="q3_5" name="q3_overall" value="5">
-              <label class="scale-label" for="q3_5"><img class=\"scale-face\" src=\"assets/face-5.svg\" alt=\"\" aria-hidden=\"true\"><span>5</span></label>
+              <label class="scale-label" for="q3_5"><img class="scale-face" src="assets/face-5.svg" alt="" aria-hidden="true"><span>5</span></label>
             </div>
           </div>
           <div class="scale-anchors" aria-hidden="true">
@@ -1552,16 +1654,16 @@
           </legend>
           <div class="scale-anchor-top" aria-hidden="true">1 · פחות סביר</div>
           <div class="scale-grid scale-grid--10">
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_1" name="q12_nps" value="1" required><label class="scale-label" for="q12_1"><img class=\"scale-face\" src=\"assets/face-1.svg\" alt=\"\" aria-hidden=\"true\"><span>1</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_2" name="q12_nps" value="2"><label class="scale-label" for="q12_2"><img class=\"scale-face\" src=\"assets/face-1.svg\" alt=\"\" aria-hidden=\"true\"><span>2</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_3" name="q12_nps" value="3"><label class="scale-label" for="q12_3"><img class=\"scale-face\" src=\"assets/face-1.svg\" alt=\"\" aria-hidden=\"true\"><span>3</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_4" name="q12_nps" value="4"><label class="scale-label" for="q12_4"><img class=\"scale-face\" src=\"assets/face-2.svg\" alt=\"\" aria-hidden=\"true\"><span>4</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_5" name="q12_nps" value="5"><label class="scale-label" for="q12_5"><img class=\"scale-face\" src=\"assets/face-2.svg\" alt=\"\" aria-hidden=\"true\"><span>5</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_6" name="q12_nps" value="6"><label class="scale-label" for="q12_6"><img class=\"scale-face\" src=\"assets/face-3.svg\" alt=\"\" aria-hidden=\"true\"><span>6</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_7" name="q12_nps" value="7"><label class="scale-label" for="q12_7"><img class=\"scale-face\" src=\"assets/face-3.svg\" alt=\"\" aria-hidden=\"true\"><span>7</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_8" name="q12_nps" value="8"><label class="scale-label" for="q12_8"><img class=\"scale-face\" src=\"assets/face-4.svg\" alt=\"\" aria-hidden=\"true\"><span>8</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_9" name="q12_nps" value="9"><label class="scale-label" for="q12_9"><img class=\"scale-face\" src=\"assets/face-5.svg\" alt=\"\" aria-hidden=\"true\"><span>9</span></label></div>
-            <div class="scale-item"><input class="option-input" type="radio" id="q12_10" name="q12_nps" value="10"><label class="scale-label" for="q12_10"><img class=\"scale-face\" src=\"assets/face-5.svg\" alt=\"\" aria-hidden=\"true\"><span>10</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_1" name="q12_nps" value="1" required><label class="scale-label" for="q12_1"><img class="scale-face" src="assets/face-1.svg" alt="" aria-hidden="true"><span>1</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_2" name="q12_nps" value="2"><label class="scale-label" for="q12_2"><img class="scale-face" src="assets/face-1.svg" alt="" aria-hidden="true"><span>2</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_3" name="q12_nps" value="3"><label class="scale-label" for="q12_3"><img class="scale-face" src="assets/face-1.svg" alt="" aria-hidden="true"><span>3</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_4" name="q12_nps" value="4"><label class="scale-label" for="q12_4"><img class="scale-face" src="assets/face-2.svg" alt="" aria-hidden="true"><span>4</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_5" name="q12_nps" value="5"><label class="scale-label" for="q12_5"><img class="scale-face" src="assets/face-2.svg" alt="" aria-hidden="true"><span>5</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_6" name="q12_nps" value="6"><label class="scale-label" for="q12_6"><img class="scale-face" src="assets/face-3.svg" alt="" aria-hidden="true"><span>6</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_7" name="q12_nps" value="7"><label class="scale-label" for="q12_7"><img class="scale-face" src="assets/face-3.svg" alt="" aria-hidden="true"><span>7</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_8" name="q12_nps" value="8"><label class="scale-label" for="q12_8"><img class="scale-face" src="assets/face-4.svg" alt="" aria-hidden="true"><span>8</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_9" name="q12_nps" value="9"><label class="scale-label" for="q12_9"><img class="scale-face" src="assets/face-5.svg" alt="" aria-hidden="true"><span>9</span></label></div>
+            <div class="scale-item"><input class="option-input" type="radio" id="q12_10" name="q12_nps" value="10"><label class="scale-label" for="q12_10"><img class="scale-face" src="assets/face-5.svg" alt="" aria-hidden="true"><span>10</span></label></div>
           </div>
           <div class="scale-anchors scale-anchors--10" aria-hidden="true">
             <span>1 · פחות סביר</span>
