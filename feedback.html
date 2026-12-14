@@ -1009,6 +1009,21 @@
     }
 
     @media (max-width: 520px) {
+      .stepper {
+        top: 8px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        margin-block-end: 14px;
+      }
+      .stepper-item {
+        font-size: 0.8rem;
+        gap: 6px;
+      }
+      .stepper-num {
+        width: 20px;
+        height: 20px;
+        font-size: 0.72rem;
+      }
       .stepper-item-text {
         display: none;
       }
@@ -1019,6 +1034,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        margin-block-end: 6px;
+      }
+      .stepper-bar {
+        height: 4px;
+        accent-color: var(--sage);
       }
       .btn {
         padding: 12px 20px;
