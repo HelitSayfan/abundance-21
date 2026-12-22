@@ -2168,6 +2168,158 @@
         transition: none !important
       }
     }
+  
+    /* 6.5 Testimonials: Infinite Moving Cards (RTL-friendly) */
+    .testimonials {
+      background: #ffffff;
+      padding-block: clamp(68px, 8vw, 104px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .testimonials-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+      padding-inline: 20px;
+    }
+
+    .testimonials-head .eyebrow {
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .testimonials-head h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--deep);
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -.02em;
+    }
+
+    .testimonials-head p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .testimonials-scroller {
+      direction: ltr;
+      position: relative;
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .testimonials-track {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      width: max-content;
+      padding: 16px 0 36px;
+      animation: testimonials-scroll-rtl 85s linear infinite;
+    }
+
+    .testimonials-scroller:hover .testimonials-track,
+    .testimonials-scroller:focus-within .testimonials-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes testimonials-scroll-rtl {
+      from {
+        transform: translateX(calc(-50% - 10px));
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    .testimonial-card {
+      direction: rtl;
+      text-align: right;
+      flex: 0 0 380px;
+      max-width: 84vw;
+      background: #eff8f5;
+      border: none;
+      border-radius: 26px;
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 0 0 rgba(35, 68, 68, 0);
+      transition: transform .35s var(--ease), background-color .35s ease, box-shadow .35s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      background-color: #ffffff;
+      box-shadow: 0 18px 42px -16px rgba(35, 68, 68, .18);
+    }
+
+    .testimonial-quote-mark {
+      display: block;
+      width: 36px;
+      height: 30px;
+      color: var(--mint);
+      margin-bottom: 14px;
+      user-select: none;
+      transition: color .35s ease;
+    }
+
+    .testimonial-card:hover .testimonial-quote-mark {
+      color: var(--sage);
+    }
+
+    .testimonial-text {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--deep);
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .testimonial-author {
+      margin-top: auto;
+    }
+
+    .testimonial-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    @media (max-width: 680px) {
+      .testimonials-scroller {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      }
+      .testimonial-card {
+        flex: 0 0 300px;
+        padding: 26px 24px;
+      }
+      .testimonial-text {
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .testimonials-scroller {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding-inline: 20px;
+      }
+      .testimonials-track {
+        animation: none;
+      }
+      .testimonial-card[aria-hidden="true"] {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 
@@ -2379,6 +2531,255 @@
           <p>כך נולד <strong>להעיר את השפע</strong>: מסע מקורי שיצרתי בעצמי, הכולל מדיטציות בקולי האישי ואיורים שהכנתי
             במיוחד. תהליך בגובה העיניים, שמחבר בין התבוננות פנימית לחיים עצמם.</p>
         </div>
+      </div>
+    </section>
+
+
+    <!-- 6.5 Testimonials: מילים מהמשתתפים -->
+    <section class="testimonials" id="testimonials" aria-label="מילים מהמשתתפים">
+      <div class="testimonials-head">
+        <span class="eyebrow">מהמחזור הראשון</span>
+        <h2>מילים שכתבו בדרך</h2>
+        <p>משובים והודעות של משתתפי המחזור הראשון</p>
+      </div>
+
+      <div class="testimonials-scroller">
+        <ul class="testimonials-track" style="list-style:none;margin:0;">
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">כל שלב ושלב הזכיר ורענן ידע נשכח או חידש נקודות של מבט, אוורר דברים טעונים, והוסיף אופטימיות, תובנות וגם מרץ לשגרת החיים.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">ש.א - משתתף במסע</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">המדיטציות נתנו לי עוגן ורוגע יומי (רציתי שימשיכו עוד), והאתגר כולו השתלב מאוד בתקופה של שינוי בחיים ובהשקעה בוולביאינג וחשיבה חיובית. האמת שאני כבר מרגישה את השפע בתחושה הפנימית.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">שרית ורדי</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">הזדמנות להכניס מימד נוסף במירוץ החיים שיכול לעשות את זה יותר מדויק ונכון.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">יריב ניצן</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">יומיים לתוך תחילת האתגר קרה לי משהו מפתיע לגמרי בהקשר של שפע, בדמות הזדמנות תעסוקתית שהייתה ״תקועה״ זמן רב ולא ראיתי אותה. ההשקעה הגדולה שלך כל כך ניכרת, לצד היצירתיות והמעוף, בתכנים, בעיצוב ובאתגר כולו.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">ליאת אבן</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">מסע של דמיון מודרך ומשימות כתיבה מלוות, שפותחים קצת את הראש והלב. כן צריך לפנות לזה זמן ופניות רגשית, אבל זה ממש נחמד ובנוי בצורה רגישה וחכמה.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">שירן ר.</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">21 ימים שבהם בכל יום היה לי זמן איכות עם עצמי. נהניתי מאד מהמדיטציה ומההקשבה לתוכן, זה מאד הרגיע והניע אותי לחשוב ולהתבונן.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">עדי מור פלדמן</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">משימות הכתיבה היו לי משמעותיות, וכן אני מתחילה להרגיש את השפע נפתח בעדינות מכל מיני כיוונים. זה עדיין לא זרימה שופעת אלא זרזיפים, אבל היי, לכו תדעו מה יקרה כשאגיע ליום ה-21.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">סיון בן אור</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">מסע שמחבר אותנו אל המשאבים הפנימיים שלנו ועל הבסיס הזה מעודד אותנו לפעולות ממשיות.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">מיכל זולר</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">תודה על הרגעים שהקדשתי לעצמי בזכותך, על הקול הנעים, היצירתיות והמשימות. הלוואי ועוד אנשים ייעזרו בזה, שיהיה לנו עולם מווסת ורגוע יותר.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">רוית אורגד בר-לב</span>
+            </div>
+          </li>
+
+          <!-- Duplicate set for seamless infinite loop -->
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">כל שלב ושלב הזכיר ורענן ידע נשכח או חידש נקודות של מבט, אוורר דברים טעונים, והוסיף אופטימיות, תובנות וגם מרץ לשגרת החיים.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">ש.א - משתתף במסע</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">המדיטציות נתנו לי עוגן ורוגע יומי (רציתי שימשיכו עוד), והאתגר כולו השתלב מאוד בתקופה של שינוי בחיים ובהשקעה בוולביאינג וחשיבה חיובית. האמת שאני כבר מרגישה את השפע בתחושה הפנימית.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">שרית ורדי</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">הזדמנות להכניס מימד נוסף במירוץ החיים שיכול לעשות את זה יותר מדויק ונכון.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">יריב ניצן</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">יומיים לתוך תחילת האתגר קרה לי משהו מפתיע לגמרי בהקשר של שפע, בדמות הזדמנות תעסוקתית שהייתה ״תקועה״ זמן רב ולא ראיתי אותה. ההשקעה הגדולה שלך כל כך ניכרת, לצד היצירתיות והמעוף, בתכנים, בעיצוב ובאתגר כולו.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">ליאת אבן</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">מסע של דמיון מודרך ומשימות כתיבה מלוות, שפותחים קצת את הראש והלב. כן צריך לפנות לזה זמן ופניות רגשית, אבל זה ממש נחמד ובנוי בצורה רגישה וחכמה.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">שירן ר.</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">21 ימים שבהם בכל יום היה לי זמן איכות עם עצמי. נהניתי מאד מהמדיטציה ומההקשבה לתוכן, זה מאד הרגיע והניע אותי לחשוב ולהתבונן.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">עדי מור פלדמן</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">משימות הכתיבה היו לי משמעותיות, וכן אני מתחילה להרגיש את השפע נפתח בעדינות מכל מיני כיוונים. זה עדיין לא זרימה שופעת אלא זרזיפים, אבל היי, לכו תדעו מה יקרה כשאגיע ליום ה-21.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">סיון בן אור</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">מסע שמחבר אותנו אל המשאבים הפנימיים שלנו ועל הבסיס הזה מעודד אותנו לפעולות ממשיות.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">מיכל זולר</span>
+            </div>
+          </li>
+
+          <li class="testimonial-card" aria-hidden="true">
+            <div>
+              <svg class="testimonial-quote-mark" viewBox="0 0 64 54" fill="currentColor" aria-hidden="true">
+                <path d="M25.2 2.4C12.4 9.2 4 21.8 4 36.2 4 45.6 10.2 52 18.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+                <path d="M57.2 2.4C44.4 9.2 36 21.8 36 36.2 36 45.6 42.2 52 50.2 52c7.6 0 13.4-5.7 13.4-13.2 0-6.8-4.7-12-11.2-12.6.6-6.2 3.8-11.9 9-16.2 1.8-1.5 2-4.2.5-6-1.2-1.5-3.1-2.2-4.7-1.6z"/>
+              </svg>
+              <p class="testimonial-text">תודה על הרגעים שהקדשתי לעצמי בזכותך, על הקול הנעים, היצירתיות והמשימות. הלוואי ועוד אנשים ייעזרו בזה, שיהיה לנו עולם מווסת ורגוע יותר.</p>
+            </div>
+            <div class="testimonial-author">
+              <span class="testimonial-name">רוית אורגד בר-לב</span>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
